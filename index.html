@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKY JARVIS — हिंदी में बात करने वाला आवाज़ असिस्टेंट | AKY Entertainment</title>
+<meta name="description" content="AKY JARVIS: बोलिए 'Jarvis' और फ़ोन आपका काम कर देगा — कॉल, WhatsApp मैसेज, अलार्म, ऐप खोलना, मैसेज पढ़कर सुनाना। हिंदी, Hinglish और कई भारतीय भाषाओं में। ₹650 में लाइफटाइम।">
+<meta property="og:title" content="AKY JARVIS — आपका हिंदी आवाज़ असिस्टेंट">
+<meta property="og:description" content="बोलिए 'Jarvis' और फ़ोन आपका काम कर देगा। रोज़ 5 मिनट फ्री, ₹650 में लाइफटाइम।">
+<meta property="og:image" content="https://theakyadav.github.io/shot-home.jpg">
+<meta name="theme-color" content="#04070c">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04070c; --bg2: #08111b; --card: rgba(255,255,255,.035); --line: rgba(120,220,255,.16);
+    --cyan: #2ee6ff; --violet: #9b6cff; --green: #3ddc97; --text: #e9f6ff; --muted: #9db3c4;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+  .glow { position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background: radial-gradient(800px 500px at 80% -10%, rgba(46,230,255,.13), transparent 60%),
+                radial-gradient(700px 500px at -10% 30%, rgba(155,108,255,.10), transparent 60%),
+                radial-gradient(900px 600px at 50% 120%, rgba(46,230,255,.08), transparent 60%); }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); background: rgba(4,7,12,.72); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 800 19px/1 Orbitron, sans-serif; letter-spacing: .14em; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 0 18px rgba(46,230,255,.35); }
+  .links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; color: var(--muted); }
+  .links a:hover { color: var(--cyan); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 14px; font-weight: 700; font-size: 16px; border: 1px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: linear-gradient(135deg, var(--cyan), #4aa3ff); color: #021018; box-shadow: 0 8px 30px rgba(46,230,255,.35); }
+  .btn.primary:hover { box-shadow: 0 10px 40px rgba(46,230,255,.55); }
+  .btn.ghost { border-color: var(--line); background: rgba(46,230,255,.06); color: var(--text); }
+  .btn.small { padding: 9px 16px; font-size: 14px; border-radius: 12px; }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  .tag { display: inline-flex; gap: 8px; align-items: center; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line); background: rgba(46,230,255,.07); color: var(--cyan); font-size: 14px; }
+  h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.18; margin: 18px 0 14px; font-weight: 800; }
+  h1 .hl { background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 620px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 14px; }
+  .chips span { padding: 5px 12px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); }
+  .phones { position: relative; height: 560px; }
+  .phone { position: absolute; width: 250px; border-radius: 34px; padding: 8px; background: linear-gradient(160deg, #1b2a38, #070d14); border: 1px solid rgba(120,220,255,.25); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(46,230,255,.15); }
+  .phone img { border-radius: 27px; }
+  .phones .p1 { right: 120px; top: 0; transform: rotate(-4deg); }
+  .phones .p2 { right: 0; top: 70px; transform: rotate(5deg); width: 230px; }
+  .say { position: absolute; left: -10px; bottom: 40px; padding: 12px 16px; border-radius: 16px; background: rgba(8,17,27,.92); border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(0,0,0,.5); font-size: 15px; max-width: 260px; }
+  .say b { color: var(--cyan); }
+
+  section { padding: 70px 0; scroll-margin-top: 64px; }
+  .sec-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+  .sec-head h2 { font-size: clamp(28px, 3.6vw, 40px); margin: 10px 0; line-height: 1.25; }
+  .sec-head p { color: var(--muted); margin: 0; }
+  .eyebrow { color: var(--cyan); font: 700 13px/1 Orbitron, sans-serif; letter-spacing: .2em; }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card { padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
+  .card:hover { transform: translateY(-4px); border-color: rgba(46,230,255,.45); }
+  .card .ic { font-size: 30px; }
+  .card h3 { margin: 10px 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .say-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+  .say-list span { padding: 8px 14px; border-radius: 12px; background: rgba(155,108,255,.10); border: 1px solid rgba(155,108,255,.3); font-size: 15px; }
+
+  /* screens */
+  .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .screens figure { margin: 0; text-align: center; }
+  .screens .phone { position: static; width: 100%; }
+  .screens figcaption { margin-top: 12px; color: var(--muted); font-size: 15px; }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+  .step { padding: 24px 20px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); position: relative; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -16px; left: 20px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 800 16px Orbitron, sans-serif; background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #021018; }
+  .step h3 { margin: 8px 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .step a { color: var(--cyan); text-decoration: underline; }
+
+  /* pricing */
+  .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 820px; margin: 0 auto; }
+  .price { padding: 30px; border-radius: 24px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; gap: 14px; }
+  .price.best { border-color: rgba(46,230,255,.6); background: linear-gradient(160deg, rgba(46,230,255,.10), rgba(155,108,255,.08)); box-shadow: 0 0 60px rgba(46,230,255,.12); position: relative; }
+  .price.best .badge { position: absolute; top: -14px; right: 22px; padding: 4px 14px; border-radius: 99px; background: var(--green); color: #032015; font-weight: 800; font-size: 13px; }
+  .price h3 { margin: 0; font-size: 20px; }
+  .amt { font: 800 46px/1 Orbitron, sans-serif; }
+  .amt small { font: 500 16px "Noto Sans Devanagari", sans-serif; color: var(--muted); }
+  .price ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .price li::before { content: "✓  "; color: var(--green); font-weight: 800; }
+  .price li.no::before { content: "✕  "; color: #ff7a8c; }
+  .price li.no { color: var(--muted); }
+  .price .btn { margin-top: auto; }
+  .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+  /* refer */
+  .refer { border-radius: 28px; padding: 40px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 30px; align-items: center;
+    background: linear-gradient(135deg, rgba(61,220,151,.12), rgba(46,230,255,.08)); border: 1px solid rgba(61,220,151,.35); }
+  .refer h2 { margin: 6px 0 10px; font-size: clamp(26px, 3.4vw, 38px); }
+  .refer p { color: var(--muted); margin: 0 0 8px; }
+  .refer .big { font: 800 64px/1 Orbitron, sans-serif; color: var(--green); text-align: center; }
+  .refer .big small { display: block; font: 600 16px "Noto Sans Devanagari", sans-serif; color: var(--muted); margin-top: 8px; }
+
+  /* faq */
+  .faq { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  details { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 0 20px; }
+  summary { cursor: pointer; padding: 18px 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::after { content: "+"; color: var(--cyan); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 18px; color: var(--muted); }
+  details a { color: var(--cyan); text-decoration: underline; }
+
+  /* contact + footer */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 820px; margin: 0 auto; }
+  .contact a.card { display: flex; gap: 14px; align-items: center; }
+  .contact .ic { font-size: 32px; }
+  .social { display: flex; gap: 14px; justify-content: center; margin-top: 26px; }
+  .social a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+  .social svg { width: 26px; height: 26px; }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer .mii { margin-top: 4px; }
+  footer a { color: var(--cyan); }
+
+  .float-dl { display: none; }
+
+  /* ── crisp images (no blur on rotated / animated phones) ── */
+  .phone { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .phone img { width: 100%; height: auto; image-rendering: auto; }
+
+  /* ── animated background ── */
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .aurora { position: fixed; inset: -20%; z-index: -2; pointer-events: none; opacity: .9;
+    background:
+      radial-gradient(40% 35% at 20% 30%, rgba(46,230,255,.16), transparent 70%),
+      radial-gradient(35% 30% at 80% 20%, rgba(155,108,255,.16), transparent 70%),
+      radial-gradient(45% 40% at 60% 85%, rgba(61,220,151,.10), transparent 70%);
+    animation: aurora 26s ease-in-out infinite alternate; }
+  @keyframes aurora {
+    0%   { transform: translate3d(0,0,0) rotate(0deg) scale(1); }
+    50%  { transform: translate3d(4%,-3%,0) rotate(8deg) scale(1.08); }
+    100% { transform: translate3d(-4%,3%,0) rotate(-6deg) scale(1.04); }
+  }
+  .gridlines { position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .35;
+    background-image: linear-gradient(rgba(46,230,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(46,230,255,.06) 1px, transparent 1px);
+    background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); animation: gridmove 18s linear infinite; }
+  @keyframes gridmove { to { background-position: 56px 56px, 56px 56px; } }
+
+  /* hero: JARVIS core behind the phones */
+  .core { position: absolute; left: 50%; top: 46%; width: 420px; height: 420px; transform: translate(-50%,-50%); pointer-events: none; z-index: -1; }
+  .core i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(46,230,255,.35); animation: ring 4.5s ease-out infinite; opacity: 0; }
+  .core i:nth-child(2) { animation-delay: 1.5s; } .core i:nth-child(3) { animation-delay: 3s; }
+  .core b { position: absolute; inset: 22%; border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 20%, rgba(46,230,255,.55) 30%, transparent 40% 60%, rgba(155,108,255,.5) 70%, transparent 80%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); animation: spin 9s linear infinite; }
+  .core em { position: absolute; inset: 36%; border-radius: 50%; background: radial-gradient(circle, rgba(46,230,255,.35), rgba(46,230,255,.05) 60%, transparent 70%); animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes ring { 0% { transform: scale(.35); opacity: .9; } 100% { transform: scale(1.15); opacity: 0; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes breathe { 50% { transform: scale(1.18); opacity: .7; } }
+  .phones .p1 { animation: float1 7s ease-in-out infinite; }
+  .phones .p2 { animation: float2 8s ease-in-out infinite; }
+  @keyframes float1 { 50% { transform: rotate(-4deg) translate3d(0,-12px,0); } }
+  @keyframes float2 { 50% { transform: rotate(5deg) translate3d(0,10px,0); } }
+  .wave { display: flex; gap: 4px; align-items: center; height: 26px; margin-top: 18px; }
+  .wave span { width: 4px; border-radius: 4px; background: linear-gradient(var(--cyan), var(--violet)); animation: bar 1.1s ease-in-out infinite; }
+  @keyframes bar { 0%,100% { height: 6px; } 50% { height: 26px; } }
+  h1 .hl { background-size: 200% auto; animation: shine 6s linear infinite; background-image: linear-gradient(90deg, var(--cyan), var(--violet), var(--cyan)); }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  /* scroll reveal: fade + slide only (no blur filter, so text stays sharp) */
+  .rv { opacity: 0; transform: translate3d(0,26px,0); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  .card { position: relative; }
+  .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(300px circle at var(--mx,50%) var(--my,50%), rgba(46,230,255,.10), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .card:hover::after { opacity: 1; }
+
+  /* install help */
+  .fix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .fix .card h3 { display: flex; gap: 10px; align-items: center; margin-top: 0; }
+  .fix .card h3 .ic { font-size: 26px; }
+  .fix .msg { display: inline-block; margin: 4px 0 10px; padding: 4px 10px; border-radius: 8px; background: rgba(255,122,140,.10); border: 1px solid rgba(255,122,140,.35); color: #ffb3bf; font-size: 14px; }
+  .fix ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .fix ol li { margin: 4px 0; }
+  .fix b { color: var(--text); }
+  .fix .tip { margin-top: 10px; font-size: 14px; color: var(--green); }
+  .brands { max-width: 920px; margin: 26px auto 0; display: flex; flex-direction: column; gap: 12px; }
+  .brands details p, .brands details ol { color: var(--muted); }
+  .brands details ol { margin: 0 0 16px; padding-left: 20px; }
+  .ver { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 8px; font: 700 12px Orbitron, sans-serif; background: rgba(46,230,255,.12); color: var(--cyan); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 900px) {
+    .links { display: none; }
+    nav .btn { margin-left: auto; }
+    .hero { padding-top: 36px; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .phones { height: 470px; max-width: 420px; margin: 0 auto; width: 100%; }
+    .phones .p1 { right: auto; left: 2%; width: 220px; }
+    .phones .p2 { right: 2%; width: 200px; }
+    .say { left: 0; bottom: 0; }
+    .grid, .steps { grid-template-columns: 1fr 1fr; }
+    .screens { grid-template-columns: 1fr 1fr; }
+    .prices, .contact, .refer, .fix { grid-template-columns: 1fr; }
+    .core { width: 340px; height: 340px; }
+    .refer { padding: 28px; }
+    .float-dl { display: flex; position: fixed; left: 4vw; right: 4vw; bottom: 14px; z-index: 20; }
+    .float-dl .btn { width: 100%; }
+    footer { padding-bottom: 90px; }
+  }
+  @media (max-width: 520px) {
+    .grid, .steps { grid-template-columns: 1fr; }
+    .steps { gap: 26px; }
+    section { padding: 54px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<div class="gridlines"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="logo.png" width="192" height="192" alt="">JARVIS</a>
+    <div class="links">
+      <a href="#features">फीचर्स</a><a href="#start">कैसे शुरू करें</a><a href="#install">Install मदद</a><a href="#price">कीमत</a><a href="#refer">रेफर</a><a href="#faq">सवाल-जवाब</a><a href="#contact">संपर्क</a>
+    </div>
+    <a class="btn primary small" data-dl href="#">⬇ डाउनलोड</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">🇮🇳 Made In India · AKY Entertainment</span>
+      <h1>बोलिए <span class="hl">"Jarvis"</span><br>और फ़ोन आपका काम कर देगा</h1>
+      <p class="lead">AKY JARVIS आपका अपना आवाज़ असिस्टेंट है, जो <b>हिंदी, Hinglish और कई भारतीय भाषाओं</b> में बात करता है। कॉल लगाना, WhatsApp मैसेज भेजना, अलार्म लगाना, ऐप खोलना, आए हुए मैसेज पढ़कर सुनाना, सब सिर्फ़ बोलकर।</p>
+      <div class="cta">
+        <a class="btn primary" data-dl href="#">⬇ फ्री डाउनलोड करें (Android) <span class="ver" data-ver>v4.8.2</span></a>
+        <a class="btn ghost" href="#price">₹<span data-price>650</span> में लाइफटाइम →</a>
+      </div>
+      <div class="wave" aria-hidden="true"></div>
+      <div class="chips"><span>🎙️ हिंदी में बात</span><span>🆓 रोज़ 5 मिनट फ्री</span><span>🔒 लॉक स्क्रीन पर भी</span><span>♾️ एक बार पेमेंट, हमेशा के लिए</span></div>
+    </div>
+    <div class="phones">
+      <div class="core"><i></i><i></i><i></i><b></b><em></em></div>
+      <div class="phone p1"><img width="1170" height="2532" decoding="async" src="shot-home.webp" alt="AKY JARVIS होम स्क्रीन"></div>
+      <div class="phone p2"><img width="1170" height="2532" decoding="async" src="shot-chat.webp" alt="AKY JARVIS से बातचीत"></div>
+      <div class="say">🗣️ <b>"Jarvis, मम्मी को कॉल लगाओ"</b><br><span style="color:var(--muted)">📞 कॉल लगा रहा हूँ… (लाउडस्पीकर पर)</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FEATURES</span>
+      <h2>एक आवाज़, सौ काम</h2>
+      <p>फ़ोन को हाथ लगाए बिना, सिर्फ़ बोलकर अपने रोज़ के काम करवाइए।</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ic">👂</div><h3>"Jarvis" बोलते ही चालू</h3><p>ऐप बंद हो, स्क्रीन बंद हो या फ़ोन लॉक हो, बस "Jarvis" बोलिए और वह सुनने लगेगा।</p></div>
+      <div class="card"><div class="ic">📞</div><h3>कॉल और मैसेज</h3><p>नाम बोलकर कॉल लगाइए या WhatsApp/SMS भेजिए। भेजने से पहले Jarvis नाम पूछकर पक्का करता है।</p></div>
+      <div class="card"><div class="ic">📩</div><h3>मैसेज पढ़कर सुनाए</h3><p>WhatsApp और दूसरे मैसेज आते ही बता देता है कि किसका मैसेज है और उसमें क्या लिखा है।</p></div>
+      <div class="card"><div class="ic">📲</div><h3>आने वाली कॉल</h3><p>कॉल आने पर बताता है कि किसका फ़ोन है। आप बोलें "उठाओ" या "काटो"। उठाई गई कॉल लाउडस्पीकर पर चलती है।</p></div>
+      <div class="card"><div class="ic">⏰</div><h3>अलार्म, टाइमर, सेटिंग</h3><p>अलार्म, टाइमर, टॉर्च, आवाज़, ब्राइटनेस, Wi-Fi, ब्लूटूथ, सब बोलकर बदलिए।</p></div>
+      <div class="card"><div class="ic">▶️</div><h3>ऐप, YouTube, गाने</h3><p>कोई भी ऐप खोलिए, YouTube पर वीडियो चलाइए, गाने चलाइए, रास्ता पूछिए।</p></div>
+      <div class="card"><div class="ic">🔓</div><h3>लॉक स्क्रीन पर भी</h3><p>फ़ोन लॉक हो तब भी काम करता है। चाहें तो आवाज़ से अनलॉक भी कर सकते हैं।</p></div>
+      <div class="card"><div class="ic">🗣️</div><h3>आपकी भाषा</h3><p>हिंदी, Hinglish, English, मराठी, गुजराती, पंजाबी, बंगाली, तमिल, तेलुगु, कन्नड़, मलयालम और बहुत कुछ।</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>याद रखता है</h3><p>आपकी बताई ज़रूरी बातें याद रखता है और अगली बार उसी हिसाब से जवाब देता है।</p></div>
+      <div class="card"><div class="ic">✋</div><h3>"चुप" बोलते ही चुप</h3><p>जवाब लंबा लगे तो बस "चुप" बोलिए। "सो जाओ" बोलने पर आराम करने चला जाता है।</p></div>
+      <div class="card"><div class="ic">☁️</div><h3>Google से लॉगिन</h3><p>लाइसेंस, API key और सेटिंग आपके Google account में सेव रहती हैं। नया फ़ोन लेने पर कुछ दोबारा नहीं डालना पड़ता।</p></div>
+      <div class="card"><div class="ic">⬆️</div><h3>ऐप में ही अपडेट</h3><p>नया फीचर आते ही नोटिफिकेशन आता है, और अपडेट ऐप के अंदर से ही हो जाता है।</p></div>
+    </div>
+    <div class="say-list">
+      <span>"Jarvis, राहुल को WhatsApp पर बोलो मैं आ रहा हूँ"</span>
+      <span>"सुबह 6 बजे का अलार्म लगाओ"</span>
+      <span>"टॉर्च जलाओ"</span>
+      <span>"YouTube पर भजन चलाओ"</span>
+      <span>"आज मौसम कैसा रहेगा?"</span>
+      <span>"आवाज़ थोड़ी कम करो"</span>
+    </div>
+  </div>
+</section>
+
+<section id="screens" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">SCREENS</span>
+      <h2>ऐप ऐसा दिखता है</h2>
+    </div>
+    <div class="screens">
+      <figure><div class="phone"><img width="1170" height="2532" decoding="async" src="shot-home.webp" alt="होम स्क्रीन" loading="lazy"></div><figcaption>होम स्क्रीन</figcaption></figure>
+      <figure><div class="phone"><img width="1170" height="2532" decoding="async" src="shot-chat.webp" alt="बातचीत" loading="lazy"></div><figcaption>बोलिए और काम हो जाए</figcaption></figure>
+      <figure><div class="phone"><img width="1170" height="2532" decoding="async" src="shot-settings.webp" alt="सेटिंग" loading="lazy"></div><figcaption>आसान सेटिंग</figcaption></figure>
+      <figure><div class="phone"><img width="1170" height="2532" decoding="async" src="shot-refer.webp" alt="रेफर और कमाएँ" loading="lazy"></div><figcaption>रेफर करें और कमाएँ</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">GET STARTED</span>
+      <h2>4 आसान कदम में शुरू करें</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>ऐप डाउनलोड करें</h3><p>ऊपर का <b>डाउनलोड</b> बटन दबाएँ। फ़ोन "Install unknown apps" की अनुमति माँगे, तो <b>Allow</b> करके Install करें।</p></div>
+      <div class="step"><h3>प्रोफ़ाइल बनाएँ</h3><p>अपना नाम और मोबाइल नंबर डालें, या <b>Google से लॉगिन</b> करें। रेफरल कोड हो तो वह भी डाल दें (ज़रूरी नहीं)।</p></div>
+      <div class="step"><h3>Gemini API key डालें</h3><p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> से अपनी <b>मुफ़्त</b> Google Gemini API key बनाकर ⚙ Settings में डालें।</p></div>
+      <div class="step"><h3>बोलिए "Jarvis"</h3><p>माइक की अनुमति दें और बात शुरू करें। रोज़ 5 मिनट फ्री में आज़माइए, पसंद आए तो लाइसेंस लीजिए।</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">INSTALL HELP</span>
+      <h2>Install करने में दिक्कत? यहाँ हर समाधान है</h2>
+      <p>JARVIS सीधे हमारी वेबसाइट से आता है, Play Store से नहीं। इसलिए फ़ोन कुछ चेतावनियाँ दिखाता है। ये सब सामान्य हैं, नीचे हर एक का आसान हल है।</p>
+    </div>
+    <div class="fix">
+      <div class="card"><h3><span class="ic">📥</span>डाउनलोड करते समय चेतावनी</h3>
+        <span class="msg">"यह फ़ाइल नुकसानदेह हो सकती है" / "File might be harmful"</span>
+        <ol><li>Chrome में <b>"फिर भी डाउनलोड करें" / "Download anyway"</b> दबाएँ।</li>
+            <li>डाउनलोड पूरा होने पर <b>"खोलें" / "Open"</b> दबाएँ। न दिखे तो Chrome ⋮ → <b>Downloads</b> में APK पर tap करें।</li></ol></div>
+
+      <div class="card"><h3><span class="ic">🔐</span>"अज्ञात ऐप" की अनुमति</h3>
+        <span class="msg">"For your security, your phone is not allowed to install unknown apps"</span>
+        <ol><li>चेतावनी में <b>Settings / सेटिंग</b> दबाएँ।</li>
+            <li><b>"इस स्रोत से अनुमति दें" / "Allow from this source"</b> चालू करें।</li>
+            <li>वापस आएँ और <b>Install</b> दबाएँ।</li></ol></div>
+
+      <div class="card"><h3><span class="ic">🛡️</span>Play Protect की चेतावनी</h3>
+        <span class="msg">"Unsafe app blocked" / "असुरक्षित ऐप ब्लॉक किया गया"</span>
+        <ol><li>चेतावनी में <b>"More details" / "ज़्यादा जानकारी"</b> दबाएँ।</li>
+            <li><b>"Install anyway" / "फिर भी इंस्टॉल करें"</b> दबाएँ।</li>
+            <li>"Scan app?" पूछे, तो <b>Scan</b> या <b>"Install without scanning"</b>, कोई भी चुनें।</li></ol>
+        <p class="tip">💡 अगर सिर्फ़ "OK" का बटन आए: Play Store खोलें → ऊपर अपनी फ़ोटो → <b>Play Protect</b> → ⚙ → "Scan apps with Play Protect" कुछ देर के लिए बंद करें → JARVIS install करें → फिर से चालू कर दें। बाद में "ऐप हटाएँ" की सलाह आए, तो <b>"Keep app" / "ऐप रखें"</b> चुनें।</p></div>
+
+      <div class="card"><h3><span class="ic">🚫</span>"Restricted setting" (Android 13+)</h3>
+        <span class="msg">"For your security, this setting is currently unavailable"</span>
+        <p style="margin:0 0 8px;color:var(--muted);font-size:15px">Screen control (Accessibility) या "मैसेज पढ़ना" (Notification access) चालू करते समय आता है।</p>
+        <ol><li>एक बार चालू करने की कोशिश करें, popup आए तो <b>OK</b> दबाएँ।</li>
+            <li>फ़ोन की <b>Settings → Apps → AKY JARVIS</b> खोलें।</li>
+            <li>ऊपर दाएँ कोने में <b>⋮</b> दबाएँ → <b>"Allow restricted settings" / "प्रतिबंधित सेटिंग की अनुमति दें"</b> → PIN या fingerprint डालें।</li>
+            <li>अब वापस जाकर Screen control और "मैसेज पढ़ना" चालू करें।</li></ol>
+        <p class="tip">💡 ⋮ न दिखे, तो App info को Settings → Apps से खोलें (ऐप आइकन दबाकर नहीं), और पहले step 1 ज़रूर करें।</p></div>
+
+      <div class="card"><h3><span class="ic">❌</span>"App not installed"</h3>
+        <span class="msg">"ऐप इंस्टॉल नहीं हुआ" / "Package conflicts" / "Problem parsing the package"</span>
+        <ol><li>किसी और जगह से लिया पुराना JARVIS फ़ोन में हो, तो पहले उसे <b>Uninstall</b> करें। लाइसेंस उसी फ़ोन या Google लॉगिन से वापस आ जाता है।</li>
+            <li>फ़ोन में कम से कम <b>300 MB</b> जगह खाली रखें।</li>
+            <li>डाउनलोड अधूरा रहा हो, तो APK <b>दोबारा डाउनलोड</b> करें।</li>
+            <li>फ़ोन <b>Android 8.0</b> या नया होना चाहिए।</li></ol></div>
+
+      <div class="card"><h3><span class="ic">🔋</span>स्क्रीन बंद होने पर "Jarvis" नहीं सुनता</h3>
+        <span class="msg">फ़ोन battery बचाने के लिए ऐप को बंद कर देता है</span>
+        <ol><li><b>Settings → Apps → AKY JARVIS → Battery</b> → <b>"Unrestricted" / "No restrictions"</b> चुनें।</li>
+            <li>अगर <b>Autostart / Auto launch</b> का विकल्प हो, तो उसे चालू करें।</li>
+            <li>Recent apps में JARVIS के card को दबाकर <b>🔒 Lock</b> कर दें।</li>
+            <li>ऐप में ⚙ Settings → Permissions की हर अनुमति हरी (✓) कर दें।</li></ol></div>
+
+      <div class="card"><h3><span class="ic">🎤</span>आवाज़ नहीं सुनता या गलत सुनता है</h3>
+        <ol><li>Mic की अनुमति दें: Settings → Apps → AKY JARVIS → Permissions → <b>Microphone → Allow</b>।</li>
+            <li>ऐप में ⚙ Settings → <b>🎤 Mic test</b> दबाकर 6 सेकंड बोलें, सबसे अच्छा mic अपने आप चुन लिया जाएगा।</li>
+            <li>शोर वाली जगह पर <b>Noise filter → "शोर वाली जगह"</b> चुनें, या earphone लगाकर बोलें।</li></ol></div>
+
+      <div class="card"><h3><span class="ic">⬆️</span>अपडेट करते समय दिक्कत</h3>
+        <ol><li>अपडेट ऐप के अंदर <b>⚙ Settings → ⬆ App update</b> से करें, या इसी वेबसाइट से नई APK लें।</li>
+            <li>पुराना ऐप हटाए बिना ऊपर से install करें, आपका डेटा और लाइसेंस बना रहेगा।</li>
+            <li>"App not installed" आए, तो ऊपर वाला ❌ समाधान देखें।</li></ol></div>
+    </div>
+
+    <div class="brands">
+      <details><summary>📱 Xiaomi / Redmi / POCO</summary><ol>
+        <li>Install करते समय "Security scan" आए, तो कुछ सेकंड रुककर <b>"Install anyway" / "Continue"</b> दबाएँ।</li>
+        <li><b>Settings → Apps → Manage apps → AKY JARVIS</b> → <b>Autostart</b> चालू करें।</li>
+        <li>उसी जगह <b>Battery saver → No restrictions</b> चुनें।</li>
+        <li>Recent apps में JARVIS को नीचे खींचकर 🔒 lock करें।</li></ol></details>
+      <details><summary>📱 Oppo / Realme / OnePlus</summary><ol>
+        <li>Install पर पासवर्ड या इंतज़ार माँगे, तो पूरा करके <b>"Install anyway"</b> दबाएँ।</li>
+        <li><b>Settings → Apps → AKY JARVIS → Battery</b> → <b>"Allow background activity"</b> और <b>"Allow auto launch"</b> चालू करें।</li>
+        <li>Recent apps में JARVIS को 🔒 lock करें।</li></ol></details>
+      <details><summary>📱 Vivo / iQOO</summary><ol>
+        <li><b>Settings → Apps → Autostart</b> में AKY JARVIS चालू करें।</li>
+        <li><b>Settings → Battery → Background power consumption</b> में JARVIS को <b>Allow</b> करें।</li></ol></details>
+      <details><summary>📱 Samsung</summary><ol>
+        <li><b>Settings → Apps → AKY JARVIS → Battery → Unrestricted</b> चुनें।</li>
+        <li><b>Settings → Battery → Background usage limits</b> में JARVIS "Sleeping apps" में हो, तो वहाँ से हटा दें।</li></ol></details>
+    </div>
+    <p class="note">फिर भी दिक्कत हो? <a style="color:var(--cyan);text-decoration:underline" href="mailto:akyentertainment+help@gmail.com?subject=AKY%20JARVIS%20%E2%80%94%20Install%20help">हमें मेल करें</a>, और हो सके तो उस चेतावनी का screenshot भी भेजें।</p>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">PRICING</span>
+      <h2>एक बार पेमेंट, हमेशा के लिए</h2>
+      <p>कोई महीने का चार्ज नहीं। एक लाइसेंस एक मोबाइल के लिए, लाइफटाइम।</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <h3>🆓 फ्री</h3>
+        <div class="amt">₹0</div>
+        <ul>
+          <li>रोज़ 5 मिनट बातचीत</li>
+          <li>सवाल पूछिए, जानकारी लीजिए</li>
+          <li class="no">कॉल, मैसेज, अलार्म जैसे काम</li>
+          <li class="no">मैसेज और कॉल पढ़कर सुनाना</li>
+          <li class="no">रेफर करके कमाई</li>
+        </ul>
+        <a class="btn ghost" data-dl href="#">⬇ फ्री डाउनलोड</a>
+      </div>
+      <div class="price best">
+        <span class="badge">सबसे अच्छा</span>
+        <h3>👑 लाइफटाइम लाइसेंस</h3>
+        <div class="amt">₹<span data-price>650</span> <small>/ एक बार</small></div>
+        <ul>
+          <li>बिना समय सीमा, जितनी चाहें बात</li>
+          <li>सारे काम: कॉल, WhatsApp, अलार्म, ऐप…</li>
+          <li>मैसेज और कॉल पढ़कर सुनाना</li>
+          <li>लॉक स्क्रीन और आवाज़ से अनलॉक</li>
+          <li>आगे के सारे अपडेट फ्री</li>
+          <li>अपना रेफरल कोड, हर रेफर पर ₹50</li>
+        </ul>
+        <a class="btn primary" data-dl href="#">अभी शुरू करें →</a>
+      </div>
+    </div>
+    <p class="note">लाइसेंस ऐप के अंदर से ही खरीदें: ⚙ Settings → 🔑 लाइसेंस → UPI से ₹<span data-price>650</span> का पेमेंट करें → "मैंने पेमेंट कर दिया" दबाएँ। पेमेंट की जाँच के बाद लाइसेंस आपके ऐप में अपने आप चालू हो जाएगा।</p>
+  </div>
+</section>
+
+<section id="refer" style="padding-top:20px">
+  <div class="wrap">
+    <div class="refer">
+      <div>
+        <span class="eyebrow" style="color:var(--green)">REFER &amp; EARN</span>
+        <h2>दोस्तों को बताइए, पैसे कमाइए</h2>
+        <p>लाइसेंस लेने के बाद आपको अपना <b>रेफरल कोड</b> मिलता है। दोस्त ऐप में आपका कोड डालें और लाइसेंस खरीदें, तो हर दोस्त पर आपके खाते में <b>₹50</b> जुड़ जाते हैं।</p>
+        <p>₹250 होते ही पैसे सीधे अपनी <b>UPI ID</b> पर निकालिए। कमाई की कोई सीमा नहीं।</p>
+      </div>
+      <div class="big">₹50<small>हर सफल रेफर पर</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>सवाल-जवाब</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Gemini API key क्या है और कहाँ से मिलेगी?</summary><p>JARVIS बात समझने और जवाब देने के लिए Google का Gemini AI इस्तेमाल करता है। इसके लिए आपको अपनी API key चाहिए। Google account से <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> पर जाकर "Create API key" दबाएँ, फिर key को ऐप की ⚙ Settings में चिपका दें। आम इस्तेमाल के लिए Google इसे मुफ़्त देता है, और इसकी सीमा Google तय करता है।</p></details>
+      <details><summary>कौन से फ़ोन में चलेगा?</summary><p>Android 8.0 या उससे नए फ़ोन में। iPhone के लिए अभी ऐप नहीं है।</p></details>
+      <details><summary>ऐप Play Store पर क्यों नहीं है? Install कैसे करें?</summary><p>ऐप सीधे हमारी वेबसाइट से मिलता है। APK डाउनलोड करें और खोलें। फ़ोन "Install unknown apps" की अनुमति माँगे, तो Allow करके Install करें। आगे के अपडेट ऐप के अंदर से ही हो जाते हैं। कोई चेतावनी आए, तो ऊपर <a href="#install">Install मदद</a> देखें।</p></details>
+      <details><summary>Install करते समय "Play Protect" या "असुरक्षित ऐप" की चेतावनी क्यों आती है?</summary><p>Google हर उस ऐप पर यह चेतावनी दिखाता है जो Play Store के बाहर से आता है और कॉल, मैसेज, नोटिफिकेशन या Accessibility जैसी बड़ी अनुमतियाँ माँगता है। JARVIS को ये अनुमतियाँ आपके बोलने पर काम करने के लिए चाहिए। Install करने के लिए चेतावनी में <b>"More details" → "Install anyway"</b> (या "फिर भी इंस्टॉल करें") दबाएँ। "Scan app" का बटन आए, तो उसे भी दबा सकते हैं। पूरा तरीका ऊपर <a href="#install">Install मदद</a> में है।</p></details>
+      <details><summary>लाइसेंस कितने फ़ोन में चलेगा?</summary><p>एक लाइसेंस एक मोबाइल के लिए है। फ़ोन बदलने पर Google से लॉगिन करें, लाइसेंस नए फ़ोन में अपने आप आ जाएगा।</p></details>
+      <details><summary>ऐप दोबारा install करने पर लाइसेंस चला जाएगा?</summary><p>नहीं। उसी फ़ोन में दोबारा install करने पर लाइसेंस अपने आप वापस आ जाता है। Google से लॉगिन किया हो, तो API key और सेटिंग भी वापस आ जाती हैं।</p></details>
+      <details><summary>पेमेंट कैसे करें?</summary><p>ऐप में ⚙ Settings → 🔑 लाइसेंस खोलें → "UPI से ₹<span data-price>650</span> पेमेंट करें" दबाएँ → पेमेंट के बाद "मैंने पेमेंट कर दिया" दबाएँ। पेमेंट की जाँच होते ही लाइसेंस अपने आप चालू हो जाता है और आपको नोटिफिकेशन मिलता है।</p></details>
+      <details><summary>ऐप कौन सी अनुमतियाँ माँगता है, और क्यों?</summary><p>माइक ("Jarvis" सुनने के लिए), कॉन्टैक्ट और फ़ोन (नाम से कॉल/मैसेज के लिए), नोटिफिकेशन (मैसेज पढ़कर सुनाने के लिए) और Accessibility (ऐप खोलने, टैप करने और अनलॉक जैसे कामों के लिए)। हर अनुमति आप Settings → Permissions में खुद चालू करते हैं। जो काम आपको नहीं चाहिए, उसकी अनुमति मत दीजिए।</p></details>
+      <details><summary>रेफर की कमाई कब मिलती है?</summary><p>आपके दोस्त के लाइसेंस का पेमेंट होते ही ₹50 आपके खाते में जुड़ जाते हैं। ₹250 या उससे ज़्यादा होने पर ऐप में "Withdraw" दबाएँ और अपनी UPI ID डालें। भुगतान होने पर ऐप में "भुगतान प्राप्त" दिख जाएगा।</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">CONTACT</span>
+      <h2>Chat With Us</h2>
+      <p>कोई दिक्कत, सवाल या सुझाव हो, तो हमें मेल कीजिए। हम जल्दी जवाब देंगे।</p>
+    </div>
+    <div class="contact">
+      <a class="card" href="mailto:akyentertainment+help@gmail.com?subject=AKY%20JARVIS%20%E2%80%94%20Help"><span class="ic">🛟</span><div><h3 style="margin:0">Help</h3><p>कोई दिक्कत या सवाल? हमसे मदद लें</p></div></a>
+      <a class="card" href="mailto:akyentertainment+feedback@gmail.com?subject=AKY%20JARVIS%20%E2%80%94%20Feedback"><span class="ic">⭐</span><div><h3 style="margin:0">Feedback</h3><p>ऐप कैसा लगा? अपना सुझाव भेजें</p></div></a>
+    </div>
+    <div class="social">
+      <a href="https://www.youtube.com/c/akyentertainment" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 48 48"><rect x="2" y="9" width="44" height="30" rx="9" fill="#FF0000"/><path d="M20 17.5v13l11.5-6.5z" fill="#fff"/></svg></a>
+      <a href="https://www.facebook.com/akyentertainment" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1877F2"/><path d="M26.6 38V26.7h3.8l.6-4.5h-4.4v-2.8c0-1.3.4-2.2 2.2-2.2h2.3v-4a31 31 0 0 0-3.4-.2c-3.3 0-5.6 2-5.6 5.8v3.4h-3.8v4.5h3.8V38z" fill="#fff"/></svg></a>
+      <a href="https://www.instagram.com/akyentertainment" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 48 48"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#ig)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32.2" cy="15.8" r="1.9" fill="#fff"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>All Rights Reserved © AKY Entertainment</div>
+  <div class="mii">Made In India ❤️</div>
+  <div style="margin-top:10px"><a href="privacy.html">Privacy Policy / गोपनीयता नीति</a> · <a data-alldl href="#">सभी वर्ज़न</a></div>
+</footer>
+
+<div class="float-dl"><a class="btn primary" data-dl href="#">⬇ फ्री डाउनलोड करें</a></div>
+
+<script>
+  // ── यहाँ बदलें / Change these ──────────────────────────────────────────
+  // नया अपडेट डालने पर APK का नया link यहाँ लिखें (GitHub Release में APK पर "Copy link address")
+  var APK_URL = "https://github.com/theakyadav/AKYJARVIS/releases/download/v4.8.2/AKY-JARVIS-Customer.apk";
+  var VERSION = "v4.8.2";
+  var ALL_VERSIONS = "https://github.com/theakyadav/AKYJARVIS/releases/latest";
+  var PRICE = "650";
+  // ──────────────────────────────────────────────────────────────────────
+  document.querySelectorAll('[data-dl]').forEach(function (a) { a.href = APK_URL; a.setAttribute('rel', 'noopener'); });
+  document.querySelectorAll('[data-alldl]').forEach(function (a) { a.href = ALL_VERSIONS; a.target = '_blank'; });
+  document.querySelectorAll('[data-price]').forEach(function (s) { s.textContent = PRICE; });
+  document.querySelectorAll('[data-ver]').forEach(function (s) { s.textContent = VERSION; });
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // voice bars in the hero
+  var wave = document.querySelector('.wave');
+  if (wave) for (var i = 0; i < 28; i++) { var b = document.createElement('span'); b.style.animationDelay = (-(i * 0.09) % 1.1).toFixed(2) + 's'; b.style.animationDuration = (0.8 + (i % 5) * 0.12).toFixed(2) + 's'; wave.appendChild(b); }
+
+  // scroll reveal (opacity + slide only, so text never looks blurred)
+  var items = document.querySelectorAll('.sec-head, .card, .step, .price, .screens figure, .refer, details, .say-list span');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el, k) { el.classList.add('rv'); el.style.transitionDelay = ((k % 4) * 70) + 'ms'; io.observe(el); });
+  }
+
+  // spotlight that follows the finger / mouse on cards
+  document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.card'); if (!c) return;
+    var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  // living background: a neural network of light, with voice ripples
+  var cv = document.getElementById('bg'); if (!cv || reduce) return;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, pts = [], rip = [], mouse = { x: -9999, y: -9999 }, run = true, last = 0;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);     // full device resolution: sharp lines
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(110, Math.max(38, W * H / 15000)));
+    pts = [];
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+      r: Math.random() * 1.6 + .6, h: Math.random() < .7 ? 190 : 265, p: Math.random() * 6.28 });
+  }
+  function ripple(x, y) { rip.push({ x: x, y: y, r: 0, a: .55 }); }
+  addEventListener('resize', size);
+  addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  addEventListener('pointerdown', function (e) { ripple(e.clientX, e.clientY); }, { passive: true });
+  document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) requestAnimationFrame(loop); });
+  setInterval(function () { if (run && rip.length < 4) ripple(Math.random() * W, Math.random() * H * .8); }, 2600);
+  size();
+  function loop(t) {
+    if (!run) return;
+    var dt = Math.min(48, t - (last || t)); last = t;
+    ctx.clearRect(0, 0, W, H);
+    var LINK = Math.min(150, W / 7);
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[i];
+      a.x += a.vx * dt * .06; a.y += a.vy * dt * .06; a.p += dt * .002;
+      if (a.x < -20) a.x = W + 20; if (a.x > W + 20) a.x = -20; if (a.y < -20) a.y = H + 20; if (a.y > H + 20) a.y = -20;
+      var dx = mouse.x - a.x, dy = mouse.y - a.y, dm = dx * dx + dy * dy;
+      if (dm < 32000) { a.x += dx * .004; a.y += dy * .004; }
+      for (var j = i + 1; j < pts.length; j++) {
+        var b = pts[j], ex = a.x - b.x, ey = a.y - b.y, d = ex * ex + ey * ey;
+        if (d < LINK * LINK) {
+          var o = (1 - Math.sqrt(d) / LINK) * .35;
+          ctx.strokeStyle = 'hsla(' + (a.h === b.h ? a.h : 220) + ',95%,65%,' + o.toFixed(3) + ')';
+          ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      var glow = .55 + Math.sin(a.p) * .35;
+      ctx.fillStyle = 'hsla(' + a.h + ',100%,70%,' + glow.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+    }
+    for (var k = rip.length - 1; k >= 0; k--) {
+      var R = rip[k]; R.r += dt * .09; R.a -= dt * .00035;
+      if (R.a <= 0) { rip.splice(k, 1); continue; }
+      ctx.strokeStyle = 'rgba(46,230,255,' + R.a.toFixed(3) + ')'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(R.x, R.y, R.r, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = 'rgba(155,108,255,' + (R.a * .6).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(R.x, R.y, R.r * .7, 0, 6.283); ctx.stroke();
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
