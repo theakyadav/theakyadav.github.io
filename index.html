@@ -609,6 +609,32 @@
   document.querySelectorAll('[data-ver]').forEach(function (s) { s.textContent = VERSION; });
 </script>
 <script>
+  // ── अपने-आप नया version: AKYJARVIS की सबसे नई Release से customer APK का link और version ले लेता है ──
+  // (नई Release डालते ही वेबसाइट खुद अपडेट; GitHub न मिले तो ऊपर लिखा APK_URL ही चलता है)
+  (function () {
+    function apply(r) {
+      if (!r || !r.url || !/^https:\/\/github\.com\/theakyadav\/AKYJARVIS\//i.test(r.url)) return;
+      document.querySelectorAll('[data-dl]').forEach(function (a) { a.href = r.url; });
+      if (r.ver) document.querySelectorAll('[data-ver]').forEach(function (s) { s.textContent = r.ver; });
+    }
+    var KEY = 'aky_latest_apk', c = null;
+    try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { }
+    if (c && Date.now() - c.at < 30 * 60000) { apply(c); return; }   // 30 मिनट तक याद रखें
+    if (!window.fetch) return;
+    fetch('https://api.github.com/repos/theakyadav/AKYJARVIS/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.assets) return;
+        // सिर्फ़ ग्राहक वाली APK — Admin वाली कभी नहीं
+        var a = rel.assets.filter(function (x) { return /^AKY-JARVIS-Customer.*\.apk$/i.test(x.name) && !/admin/i.test(x.name); })[0];
+        if (!a) return;
+        var r = { url: a.browser_download_url, ver: rel.tag_name || '', at: Date.now() };
+        try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { }
+        apply(r);
+      }).catch(function () { });
+  })();
+</script>
+<script>
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
